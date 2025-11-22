@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import LanguageButton from "../components/languageButton";
+import { getHomeData } from "../services/get-home-data";
+
+const locale = Astro.cookies.get("locale");
+
+// const { Title, Description } = await getHomeData();
+---
+
+<Layout>
+  <!-- <h1>{Title}</h1>
+  <h2>{Description}</h2> -->
+  <h2>{locale?.value}</h2>
+  <LanguageButton language="en" client:only />
+  <LanguageButton language="es" client:only />
+</Layout>
